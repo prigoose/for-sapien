@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three LinkedIn drafts for Pranav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f2; --white:#fff; --ink:#1e1d1e; --muted:#484441; --rule:#e6e4e0; --mid:#bab8b3; --edge:#8a8782;
+  --orange:#ff573a; --orange-light:#ff8e75;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --gutter:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1184px;margin:0 auto;padding:0 var(--gutter)}
+.back{display:inline-block;margin:28px 0 0;font-size:16px;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:44px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0}
+.draft{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);column-gap:56px;margin-top:72px;align-items:start}
+.draft h2{grid-column:1/-1;font-family:var(--display);font-weight:400;font-size:clamp(27px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 18px}
+textarea{display:block;width:100%;min-height:200px;resize:vertical;overflow:hidden;background:var(--white);border:1px solid var(--edge);border-radius:4px;padding:22px 24px;font-size:17px;line-height:1.55}
+textarea:focus-visible{outline-offset:0;border-color:var(--ink)}
+.side{display:grid;gap:18px;justify-items:start}
+.btn{border-radius:4px;border:1px solid var(--orange);background:var(--orange);padding:12px 20px;font-size:16px;font-weight:500;cursor:pointer;line-height:1.2;transition:background .18s ease,color .18s ease;min-width:112px}
+.btn:hover{background:var(--orange-light);border-color:var(--orange-light)}
+.btn.done{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.check{font-size:16px;color:var(--muted);margin:0;max-width:44ch}
+.check b{font-weight:600;color:var(--ink)}
+footer{margin:80px 0 0;padding:28px 0 56px;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+footer p{margin:0;max-width:78ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1024px){:root{--gutter:32px}
+  .draft{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-top:56px}
+  .check{max-width:68ch}
+}
+@media (max-width:640px){:root{--gutter:20px}
+  body{font-size:16px}
+  h1{margin-top:32px}
+  textarea{padding:16px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">Priya's prototypes for Sapien</a>
+  <h1>Three LinkedIn drafts</h1>
+  <p class="lede">Written by Priya Rose for Pranav to edit. Sapien has not published any of them.</p>
+
+  <main>
+    <section class="draft">
+      <h2 id="h1">FLAIR on December 9</h2>
+      <textarea aria-labelledby="h1" spellcheck="true">FLAIR is on Wednesday, December 9, 7:30 PM at the Sapien office in Flatiron.
+
+The paper is OPTIREDUCE: Resilient and Tail-Optimal AllReduce for Distributed Deep Learning in the Cloud (NSDI 2025).
+
+No need to read it first. We discuss it as a group, then pizza, then usually poker or Catan.
+
+One change: we now meet on Wednesdays, not Thursdays.
+
+RSVP: https://luma.com/ypq4htv7
+
+We're also hiring engineers at Sapien. If this sounds like a good night, the roles are here: https://jobs.ashbyhq.com/sapien</textarea>
+      <div class="side">
+        <button class="btn" type="button">Copy</button>
+        <p class="check"><b>Check before posting.</b> Date, time and paper are from <a href="https://luma.com/ypq4htv7">the listing</a> as it read on December 4. The listing hides the address, so confirm the venue.</p>
+      </div>
+    </section>
+
+    <section class="draft">
+      <h2 id="h2">The year in 27 papers</h2>
+      <textarea aria-labelledby="h2" spellcheck="true">FLAIR, our Flatiron AI reading group, got through 27 papers this year.
+
+Looking back at the list:
+
+Agents came up most. Six papers, from strategy auctions for small agents in February to Harness^2 in November.
+
+Evaluation kept coming back: LLM-as-a-judge in production, physical plausibility in video models, stress tests for LLM ethics.
+
+On July 9, Atin Pothiraj from our team walked us through his own ECCV paper, Physics Question Scene Graph. It was also our first session in the new office.
+
+And we wandered: AlphaFold 3, Jevons' paradox, whether AI can instantiate consciousness, LLMs writing quantum circuit parameters.
+
+Paper 28 is OPTIREDUCE on December 9. Wednesdays at 7:30 PM, pizza included: https://luma.com/sapien
+
+If this is how you'd spend a weeknight anyway, we're hiring engineers: https://jobs.ashbyhq.com/sapien</textarea>
+      <div class="side">
+        <button class="btn" type="button">Copy</button>
+        <p class="check"><b>Check before posting.</b> 27 is the number of distinct papers named on Luma listings through November 19. Four sessions named no paper, so the real count may be higher. The themes are Priya's grouping from <a href="../tool/">the reading list</a>.</p>
+      </div>
+    </section>
+
+    <section class="draft">
+      <h2 id="h3">SapienBench and the Applied AI Engineer role</h2>
+      <textarea aria-labelledby="h3" spellcheck="true">Arya published SapienBench results this week. We tested 14 models on the operating decisions finance and operations teams make to run a company.
+
+The best model got 76.7% of tasks fully right. On the harder decisions, where the answer depends on noticing what is missing across several systems, scores ran from 7% to 79%.
+
+One task: a manufacturer is switching to a cheaper redesigned part and needs a cutover date. Most models produced a plan that looked complete. One of the 14 noticed that the supplier schedule ended about two weeks before customer demand did.
+
+Closing that gap is the job. We're hiring an Applied AI Engineer to design agent architectures and the evaluation suites that tell us whether they work: https://jobs.ashbyhq.com/sapien/b31a944b-075f-4302-834f-f949cd3db267
+
+Full write-up: https://sapien.ai/blog/which-ai-model-is-best-at-running-a-business</textarea>
+      <div class="side">
+        <button class="btn" type="button">Copy</button>
+        <p class="check"><b>Check before posting.</b> Every number is from <a href="https://sapien.ai/blog/which-ai-model-is-best-at-running-a-business">Arya Grayeli's December 3 post</a>. “This week” holds through December 6.</p>
+      </div>
+    </section>
+  </main>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <footer>
+    <p>Prototype built by <a href="https://www.linkedin.com/in/priyarosenyc/">Priya Rose</a> for the Sapien team. Not affiliated with Sapien.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  function fit(ta){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px';}
+  function copyText(text,ta){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      ta.focus();ta.select();
+      try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}
+    });
+  }
+  var sections=document.querySelectorAll('.draft');
+  Array.prototype.forEach.call(sections,function(sec){
+    var ta=sec.querySelector('textarea');var btn=sec.querySelector('.btn');var timer;
+    fit(ta);
+    ta.addEventListener('input',function(){fit(ta);});
+    btn.addEventListener('click',function(){
+      copyText(ta.value,ta).then(function(){say('Copied');},function(){say('Select all, then copy');});
+    });
+    function say(msg){
+      btn.textContent=msg;btn.classList.add('done');
+      document.getElementById('live').textContent=msg;
+      clearTimeout(timer);
+      timer=setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1800);
+    }
+  });
+  function fitAll(){Array.prototype.forEach.call(document.querySelectorAll('textarea'),fit);}
+  window.addEventListener('resize',fitAll);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitAll);}
+})();
+</script>
+</body>
+</html>

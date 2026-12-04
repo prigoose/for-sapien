@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FLAIR reading list, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f2; --white:#fff; --ink:#1e1d1e; --muted:#484441; --rule:#e6e4e0; --mid:#bab8b3; --edge:#8a8782;
+  --orange:#ff573a; --orange-light:#ff8e75;
+  --t-agents:#ff573a; --t-eval:#fcae55; --t-interp:#515aca; --t-models:#969cef;
+  --t-vision:#958e2a; --t-systems:#1c237f; --t-science:#bc7436;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --gutter:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1184px;margin:0 auto;padding:0 var(--gutter)}
+.back{display:inline-block;margin:28px 0 0;font-size:16px;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:44px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:72px;margin-top:56px;align-items:start}
+
+.themes{list-style:none;margin:0;padding:0;position:sticky;top:24px;display:grid;gap:2px}
+.theme{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:7px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:10px 12px;cursor:pointer;font-size:16px;line-height:1.3;transition:background .18s ease}
+.theme:hover{background:var(--white)}
+.theme .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+.theme .bar{grid-column:1/-1;height:6px;border-radius:1px;background:var(--c,var(--ink));width:calc(var(--w,100) * 1%)}
+.theme .dot{display:none}
+.theme[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.theme[aria-pressed="true"] .n{color:var(--paper)}
+
+.tools{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.btn{border-radius:4px;border:1px solid var(--ink);background:none;padding:11px 18px;font-size:16px;font-weight:500;cursor:pointer;line-height:1.2;transition:background .18s ease,color .18s ease}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--orange);border-color:var(--orange)}
+.btn.primary:hover{background:var(--orange-light);border-color:var(--orange-light);color:var(--ink)}
+.btn.done{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+form.add{display:grid;grid-template-columns:150px minmax(0,2fr) minmax(0,1.3fr) 190px;gap:14px;align-items:end;background:var(--white);border-radius:4px;padding:20px;margin:8px 0 20px}
+form.add[hidden]{display:none}
+form.add label{display:grid;gap:6px;font-size:16px;color:var(--muted)}
+form.add input,form.add select{width:100%;min-width:0;border:1px solid var(--edge);border-radius:4px;background:var(--white);padding:10px 12px;font-size:16px;color:var(--ink);height:46px}
+form.add .row{grid-column:1/-1;display:flex;gap:12px}
+
+.papers{list-style:none;margin:0;padding:0}
+.paper{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:24px;padding:20px 0;border-top:1px solid var(--rule)}
+.paper:last-child{border-bottom:1px solid var(--rule)}
+.paper.new{animation:flash 1.6s ease}
+@keyframes flash{from{background:#ffe3dc}to{background:transparent}}
+.when{font-size:16px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:5px;white-space:nowrap}
+.title{font-family:var(--display);font-size:23px;line-height:1.22;letter-spacing:-.015em;margin:0;font-weight:400;overflow-wrap:anywhere}
+.title a{text-decoration-color:var(--mid)}
+.title a:hover{text-decoration-color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-size:16px;color:var(--muted)}
+.meta .tag{display:inline-flex;align-items:center;gap:8px}
+.meta .tag i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.note{margin:8px 0 0;font-size:16px}
+.next{display:inline-block;margin:8px 0 0;font-size:16px;font-weight:500}
+.remove{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:16px;color:var(--muted)}
+
+footer{margin:72px 0 0;padding:28px 0 56px;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:78ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:1024px){:root{--gutter:32px}.layout{gap:48px;grid-template-columns:248px minmax(0,1fr)}
+  form.add{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:36px}
+  .themes{position:static;display:flex;flex-wrap:wrap;gap:8px}
+  .theme{display:inline-flex;align-items:center;gap:8px;width:auto;padding:9px 12px;border:1px solid var(--rule);background:var(--white)}
+  .theme .bar{display:none}
+  .theme .dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+  .theme[aria-pressed="true"]{border-color:var(--ink)}
+  .tools{justify-content:flex-start}
+}
+@media (max-width:640px){:root{--gutter:20px}
+  body{font-size:16px}
+  h1{margin-top:32px}
+  .paper{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:18px 0}
+  .when{padding-top:0}
+  .title{font-size:21px}
+  form.add{grid-template-columns:minmax(0,1fr);padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">Priya's prototypes for Sapien</a>
+  <h1>FLAIR reading list</h1>
+  <p class="lede">Every paper named across the 36 sessions Sapien listed on Luma for 2026.</p>
+
+  <div class="layout">
+    <ul class="themes" id="themes" aria-label="Filter by theme"></ul>
+
+    <main>
+      <div class="tools">
+        <button class="btn" id="addToggle" type="button" aria-expanded="false" aria-controls="addForm">Add a paper</button>
+        <button class="btn primary" id="copy" type="button">Copy as Markdown</button>
+      </div>
+
+      <form class="add" id="addForm" hidden>
+        <label>Date <input type="date" name="date" required></label>
+        <label>Title <input type="text" name="title" required maxlength="200" autocomplete="off"></label>
+        <label>Link <input type="url" name="url" placeholder="https://arxiv.org/abs/…" autocomplete="off"></label>
+        <label>Theme <select name="theme"></select></label>
+        <div class="row">
+          <button class="btn primary" type="submit">Add to list</button>
+          <button class="btn" type="button" id="addCancel">Cancel</button>
+        </div>
+      </form>
+
+      <ul class="papers" id="papers"></ul>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <footer>
+    <p>Source: the 36 Flatiron AI Reading Group listings on <a href="https://luma.com/sapien">luma.com/sapien</a>, read December 4, 2026. Seven listings give the paper only as a link and two give a short name; full titles for the 20 arXiv papers were checked against arXiv. Four sessions (April 30, May 28, June 11, August 20) name no paper. Themes are Priya's grouping, not Sapien's. Papers you add stay in this browser.</p>
+    <p>Prototype built by <a href="https://www.linkedin.com/in/priyarosenyc/">Priya Rose</a> for the Sapien team. Not affiliated with Sapien.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var THEMES=[
+    {id:'agents',label:'Agents',color:'var(--t-agents)'},
+    {id:'models',label:'Models and training',color:'var(--t-models)'},
+    {id:'vision',label:'Vision and world models',color:'var(--t-vision)'},
+    {id:'science',label:'Science and society',color:'var(--t-science)'},
+    {id:'eval',label:'Evaluation',color:'var(--t-eval)'},
+    {id:'interp',label:'Interpretability and alignment',color:'var(--t-interp)'},
+    {id:'systems',label:'Systems',color:'var(--t-systems)'}
+  ];
+  var PAPERS=[
+    {t:'OPTIREDUCE: Resilient and Tail-Optimal AllReduce for Distributed Deep Learning in the Cloud',u:'https://www.usenix.org/system/files/nsdi25-warraich.pdf',s:'NSDI 2025',th:'systems',d:['2026-12-09'],l:['ypq4htv7']},
+    {t:'Weight-Space Programming of Variational Quantum Circuits: Large Language Models Write Quantum Circuit Parameters Without an Optimizer',u:'https://arxiv.org/abs/2611.11537',s:'arXiv 2611.11537',th:'science',d:['2026-11-19','2026-12-16','2026-12-23'],l:['sapien-rg-1119','xlvqpjv1','0xbzj2uh']},
+    {t:'Harness^2: Recursive Agent Harnessing for an Open World',u:'https://arxiv.org/abs/2610.14224',s:'arXiv 2610.14224',th:'agents',d:['2026-11-05']},
+    {t:'Learning Next Action Predictors from Human-Computer Interaction',u:'https://arxiv.org/abs/2603.05923',s:'arXiv 2603.05923',th:'agents',d:['2026-10-15']},
+    {t:'PuzLM: Solving Jigsaw Puzzles with Sequence-to-Sequence Language Models',u:'https://arxiv.org/abs/2511.06315',s:'arXiv 2511.06315',th:'vision',d:['2026-09-24']},
+    {t:'Large Language Diffusion Models',u:'https://arxiv.org/abs/2502.09992',s:'arXiv 2502.09992',th:'models',d:['2026-09-17']},
+    {t:'The Lifecycle of LLM-as-a-Judge for Large-Scale Recommendation Explanations',u:'https://arxiv.org/abs/2608.18300',s:'arXiv 2608.18300',th:'eval',d:['2026-09-03','2026-09-10']},
+    {t:'Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures',u:'https://arxiv.org/abs/2607.28802',s:'arXiv 2607.28802',th:'agents',d:['2026-08-13','2026-08-27']},
+    {t:'From Efficiency Gains to Rebound Effects: The Problem of Jevons’ Paradox in AI’s Polarized Environmental Debate',u:'https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final37-acmpaginated.pdf',s:'FAccT 2025',th:'science',d:['2026-08-06']},
+    {t:'AlphaFold 3',u:'https://www.nature.com/articles/s41586-024-07487-w',s:'Nature, 2024',th:'science',d:['2026-07-30']},
+    {t:'Orca: The World is in Your Mind',u:'https://arxiv.org/abs/2606.30534',s:'arXiv 2606.30534',th:'vision',d:['2026-07-23']},
+    {t:'Verbalizable Representations Form a Global Workspace in Language Models',u:'https://transformer-circuits.pub/2026/workspace/index.html',s:'transformer-circuits.pub',th:'interp',d:['2026-07-16']},
+    {t:'Physics Question Scene Graph: Fine-grained Evaluation of Physical Plausibility in Text-to-Video Generation',u:'https://arxiv.org/abs/2606.25306',s:'arXiv 2606.25306',th:'eval',d:['2026-07-09'],note:'Led by first author Atin Pothiraj of Sapien, in the first session at the new office.'},
+    {t:'The Local Learning Coefficient: A Singularity-Aware Complexity Measure',u:'https://arxiv.org/abs/2308.12108',s:'arXiv 2308.12108',th:'interp',d:['2026-07-02']},
+    {t:'Model Spec Midtraining: Improving How Alignment Training Generalizes',u:'https://arxiv.org/abs/2605.02087',s:'arXiv 2605.02087',th:'interp',d:['2026-06-18']},
+    {t:'Gamma-World: Generative Multi-Agent World Modeling Beyond Two Players',u:'https://arxiv.org/abs/2605.28816',s:'arXiv 2605.28816',th:'vision',d:['2026-06-04']},
+    {t:'Agentic-imodels: Evolving agentic interpretability tools via autoresearch',u:'https://arxiv.org/abs/2605.03808',s:'arXiv 2605.03808',th:'agents',d:['2026-05-07']},
+    {t:'The Abstraction Fallacy: Why AI Can Simulate But Not Instantiate Consciousness',u:'https://philpapers.org/archive/LERTAF.pdf',s:'PhilPapers',th:'science',d:['2026-04-23']},
+    {t:'Adversarial Moral Stress Testing of Large Language Models',u:'https://arxiv.org/abs/2604.01108',s:'arXiv 2604.01108',th:'eval',d:['2026-04-16']},
+    {t:'LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels',u:'https://arxiv.org/abs/2603.19312',s:'arXiv 2603.19312',th:'vision',d:['2026-04-09']},
+    {t:'Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning',u:'https://arxiv.org/abs/2201.12023',s:'arXiv 2201.12023',th:'systems',d:['2026-04-02']},
+    {t:'Why Diffusion Models Don’t Memorize: The Role of Implicit Dynamical Regularization in Training',u:'https://openreview.net/pdf?id=BSZqpqgqM0',s:'OpenReview',th:'models',d:['2026-03-26']},
+    {t:'Attention Residuals',u:'https://github.com/MoonshotAI/Attention-Residuals/blob/master/Attention_Residuals.pdf',s:'Moonshot AI, Kimi team',th:'models',d:['2026-03-19']},
+    {t:'MM-Zero: Self-Evolving Multi-Model Vision Language Models From Zero Data',u:'https://arxiv.org/abs/2603.09206',s:'arXiv 2603.09206',th:'vision',d:['2026-03-12']},
+    {t:'Learning to Watermark in the Latent Space of Generative Models',u:'https://ai.meta.com/research/publications/learning-to-watermark-in-the-latent-space-of-generative-models/',s:'Meta AI Research',th:'models',d:['2026-03-05']},
+    {t:'Does Your Reasoning Model Implicitly Know When to Stop Thinking?',u:'https://arxiv.org/abs/2602.08354',s:'arXiv 2602.08354',th:'models',d:['2026-02-25']},
+    {t:'Localizing and Correcting Errors for LLM-based Planners',u:'https://arxiv.org/abs/2602.00276',s:'arXiv 2602.00276',th:'agents',d:['2026-02-12']},
+    {t:'Scaling Small Agents Through Strategy Auctions',u:'https://arxiv.org/abs/2602.02751',s:'arXiv 2602.02751',th:'agents',d:['2026-02-05']}
+  ];
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var KEY='flair-added-v1';
+  var filter='all';
+  var justAdded=null;
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function parts(iso){var p=iso.split('-');return {y:+p[0],m:+p[1]-1,d:+p[2]};}
+  function short(iso){var p=parts(iso);return MONTHS[p.m]+' '+p.d+(p.y!==2026?', '+p.y:'');}
+  function weekday(iso){var p=parts(iso);return DAYS[new Date(p.y,p.m,p.d).getDay()];}
+  function todayIso(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+  function theme(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];return THEMES[0];}
+  function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:'';}
+
+  function loadAdded(){
+    try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');
+      if(!Array.isArray(a))return [];
+      return a.filter(function(p){return p&&typeof p.t==='string'&&Array.isArray(p.d)&&/^\d{4}-\d{2}-\d{2}$/.test(p.d[0]||'');});
+    }catch(e){return [];}
+  }
+  function saveAdded(){try{localStorage.setItem(KEY,JSON.stringify(added));}catch(e){}}
+  var added=loadAdded();
+
+  function all(){
+    return PAPERS.concat(added).slice().sort(function(a,b){return a.d[0]<b.d[0]?1:a.d[0]>b.d[0]?-1:0;});
+  }
+  function shown(){return all().filter(function(p){return filter==='all'||p.th===filter;});}
+
+  function renderThemes(){
+    var box=document.getElementById('themes');box.textContent='';
+    var list=all();var counts={};var max=0;
+    list.forEach(function(p){counts[p.th]=(counts[p.th]||0)+1;});
+    THEMES.forEach(function(t){max=Math.max(max,counts[t.id]||0);});
+    function add(id,label,n,color,w){
+      var li=el('li');var b=el('button','theme');b.type='button';
+      b.setAttribute('aria-pressed',String(filter===id));
+      if(color)b.style.setProperty('--c',color);
+      b.style.setProperty('--w',w);
+      var dot=el('span','dot');dot.setAttribute('aria-hidden','true');
+      if(id!=='all')b.appendChild(dot);
+      b.appendChild(el('span','lab',label));b.appendChild(el('span','n',String(n)));
+      var bar=el('span','bar');bar.setAttribute('aria-hidden','true');
+      if(id!=='all')b.appendChild(bar);
+      b.addEventListener('click',function(){filter=id;render();
+        document.getElementById('live').textContent=shown().length+' papers shown';});
+      li.appendChild(b);box.appendChild(li);
+    }
+    add('all','All themes',list.length,null,100);
+    THEMES.slice().sort(function(a,b){return (counts[b.id]||0)-(counts[a.id]||0);}).forEach(function(t){
+      add(t.id,t.label,counts[t.id]||0,t.color,max?Math.round((counts[t.id]||0)/max*100):0);
+    });
+  }
+
+  function renderPapers(){
+    var ul=document.getElementById('papers');ul.textContent='';
+    var today=todayIso();
+    var next=null;
+    PAPERS.forEach(function(p){
+      if(!p.l)return;
+      p.d.forEach(function(d,i){
+        if(d>=today&&p.l[i]&&(!next||d<next.d))next={p:p,d:d,l:p.l[i]};
+      });
+    });
+    shown().forEach(function(p){
+      var li=el('li','paper');
+      if(justAdded&&p===justAdded)li.classList.add('new');
+      li.appendChild(el('div','when',short(p.d[0])));
+      var body=el('div');
+      var h=el('h2','title');
+      var url=safeUrl(p.u);
+      if(url){var a=el('a',null,p.t);a.href=url;a.rel='noopener';h.appendChild(a);}else{h.textContent=p.t;}
+      body.appendChild(h);
+      var meta=el('p','meta');
+      if(p.s)meta.appendChild(el('span',null,p.s));
+      var th=theme(p.th);var tag=el('span','tag');var dot=el('i');dot.style.setProperty('--c',th.color);
+      tag.appendChild(dot);tag.appendChild(document.createTextNode(th.label));meta.appendChild(tag);
+      if(p.d.length>1)meta.appendChild(el('span',null,'Listed again '+p.d.slice(1).map(short).join(', ')));
+      if(p.mine){var rm=el('button','remove','Remove');rm.type='button';
+        rm.addEventListener('click',function(){added=added.filter(function(x){return x!==p;});saveAdded();render();});
+        meta.appendChild(rm);}
+      body.appendChild(meta);
+      if(p.note)body.appendChild(el('p','note',p.note));
+      if(next&&next.p===p){
+        var nx=el('a','next','Next session '+weekday(next.d)+' '+short(next.d)+', 7:30 PM. RSVP on Luma');
+        nx.href='https://luma.com/'+next.l;nx.rel='noopener';
+        body.appendChild(nx);
+      }
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    justAdded=null;
+  }
+
+  function render(){renderThemes();renderPapers();}
+
+  function markdown(){
+    var head='# FLAIR reading list, 2026'+(filter==='all'?'':' ('+theme(filter).label+')');
+    var lines=shown().map(function(p){
+      var url=safeUrl(p.u);
+      return '- '+p.d.map(short).join(', ')+': '+(url?'['+p.t+']('+url+')':p.t);
+    });
+    return head+'\n\n'+lines.join('\n')+'\n';
+  }
+  function copyText(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}
+      document.body.removeChild(ta);
+    });
+  }
+  var copyBtn=document.getElementById('copy');var copyTimer;
+  copyBtn.addEventListener('click',function(){
+    var n=shown().length;
+    copyText(markdown()).then(function(){flash('Copied '+n+' papers');},function(){flash('Copy blocked by this browser');});
+  });
+  function flash(msg){
+    copyBtn.textContent=msg;copyBtn.classList.add('done');
+    document.getElementById('live').textContent=msg;
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(function(){copyBtn.textContent='Copy as Markdown';copyBtn.classList.remove('done');},1800);
+  }
+
+  var form=document.getElementById('addForm');var toggle=document.getElementById('addToggle');
+  THEMES.forEach(function(t){var o=el('option',null,t.label);o.value=t.id;form.elements.theme.appendChild(o);});
+  function openForm(open){
+    form.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+    if(open){if(!form.elements.date.value)form.elements.date.value=todayIso();form.elements.title.focus();}
+  }
+  toggle.addEventListener('click',function(){openForm(form.hidden);});
+  document.getElementById('addCancel').addEventListener('click',function(){form.reset();openForm(false);toggle.focus();});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var title=form.elements.title.value.trim();var date=form.elements.date.value;
+    if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+    var p={t:title,u:safeUrl(form.elements.url.value.trim()),s:'Added in this browser',th:form.elements.theme.value,d:[date],mine:true};
+    added.push(p);saveAdded();justAdded=p;
+    if(filter!=='all'&&filter!==p.th)filter='all';
+    form.reset();openForm(false);render();
+    var row=document.querySelector('.paper.new');
+    if(row&&row.scrollIntoView)row.scrollIntoView({block:'center'});
+    document.getElementById('live').textContent='Added '+title;
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
